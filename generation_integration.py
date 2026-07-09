@@ -29,7 +29,7 @@ class GenerationIntegrationModule:
             temperature: 生成温度
             max_tokens: 最大token数
         """
-        self.model_name = model_name or os.getenv("MIMO_MODEL", "mimo-v2-pro")
+        self.model_name = model_name or os.getenv("MIMO_MODEL") or os.getenv("AIHUBMIX_MODEL", "mimo-v2-pro")
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.llm = None
@@ -39,11 +39,11 @@ class GenerationIntegrationModule:
         """初始化大语言模型"""
         logger.info(f"正在初始化LLM: {self.model_name}")
 
-        api_key = os.getenv("MIMO_API_KEY")
-        base_url = os.getenv("MIMO_BASE_URL", "https://api.xiaomimimo.com/v1")
+        api_key = os.getenv("MIMO_API_KEY") or os.getenv("AIHUBMIX_API_KEY")
+        base_url = os.getenv("MIMO_BASE_URL") or os.getenv("AIHUBMIX_BASE_URL", "https://api.xiaomimimo.com/v1")
 
         if not api_key:
-            raise ValueError("请在 .env 文件中设置 MIMO_API_KEY")
+            raise ValueError("请在 .env 文件中设置 MIMO_API_KEY 或 AIHUBMIX_API_KEY")
 
         self.llm = ChatOpenAI(
             model=self.model_name,
